@@ -291,8 +291,15 @@ void ResizingTextEdit::insertCompletion(const QString &completion)
     }
 
     QTextCursor tc = this->textCursor();
-    tc.movePosition(QTextCursor::PreviousCharacter, QTextCursor::KeepAnchor,
-                    prefixSize);
+    
+    //calculate beginning position of text
+    int cursorPos = tc.position();
+    int autocompleteBegin = cursorPos - prefixSize;
+
+    //using cursor pos to handle multi-byte char
+    tc.setPosition(autocompleteBegin, QTextCursor::KeepAnchor);
+
+
     tc.insertText(completion);
     this->setTextCursor(tc);
     this->updateGeometry();
